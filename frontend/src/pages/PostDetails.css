@@ -1,0 +1,140 @@
+.post-details-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .post-details-page { grid-template-columns: 1fr; padding: 24px 16px; }
+  .post-sidebar { display: none; }
+}
+
+.post-header { margin-bottom: 24px; }
+.post-meta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.post-detail-time { font-size: 13px; color: var(--text-dim); margin-left: auto; font-weight: 500; }
+.post-detail-title { 
+  font-size: 32px; 
+  font-weight: 800; 
+  line-height: 1.2; 
+  margin-bottom: 20px; 
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.post-author-row { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.mini-avatar.lg { width: 44px; height: 44px; border-radius: 50%; font-size: 16px; }
+.post-author-name { font-weight: 700; font-size: 15px; color: var(--text); }
+.post-detail-desc {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  white-space: pre-wrap;
+}
+.post-detail-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+
+/* Poll */
+.poll-section-detail {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+}
+.poll-title { font-size: 17px; font-weight: 700; margin-bottom: 20px; color: var(--text); }
+.poll-options-list { display: flex; flex-direction: column; gap: 12px; }
+.poll-option-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 20px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.poll-option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-surface); }
+.poll-option-btn:disabled { cursor: default; }
+.poll-opt-bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--accent-soft);
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+  border-right: 2px solid var(--accent);
+}
+.poll-opt-text, .poll-opt-pct { position: relative; z-index: 1; }
+.poll-opt-pct { font-weight: 800; color: var(--accent); font-size: 14px; }
+.poll-total { font-size: 13px; color: var(--text-dim); margin-top: 16px; font-weight: 500; }
+
+/* Post actions */
+.post-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+.vote-group { display: flex; align-items: center; gap: 10px; background: var(--bg-subtle); padding: 6px; border-radius: var(--radius-sm); }
+.vote-action-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.vote-action-btn:hover { border-color: var(--text-muted); }
+.vote-action-btn.up:hover { color: var(--success); border-color: var(--success); }
+.vote-action-btn.down:hover { color: var(--danger); border-color: var(--danger); }
+.vote-diff { font-family: var(--font-head); font-weight: 800; font-size: 16px; color: var(--text); padding: 0 8px; }
+.post-action-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.report-form {
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* Sidebar */
+.post-sidebar { display: flex; flex-direction: column; gap: 24px; }
+.post-stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.post-stat-item:last-child { border-bottom: none; }
+.status-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.status-badge[data-status="active"] { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+.status-badge[data-status="flagged"] { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+.status-badge[data-status="removed"] { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+.status-badge[data-status="resolved"] { background: var(--accent-soft); color: var(--accent); }
